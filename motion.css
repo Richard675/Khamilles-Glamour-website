@@ -1,0 +1,15 @@
+#halo{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+#halo{width:300px;height:300px;inset:-150px auto auto -150px;background:radial-gradient(circle,#ffc05229,transparent 67%);transform:translate(-500px,-500px);transition:transform .16s ease-out}
+.bar{position:relative;padding-inline:42px}#motion{position:absolute;right:8px;top:0;height:100%;width:38px;color:white;display:grid;place-items:center}#motion svg{width:17px;height:17px;fill:currentColor;stroke:none}
+.hero>img{translate:0 var(--depth,0px)}.hero>img.amber{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease-in-out;animation-direction:alternate-reverse}.hero.gold>img.amber{opacity:1}
+.copy h1,main h2{animation:unfold 1s ease-out both}
+@keyframes unfold{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(-15%);transform:none}}
+.chat:before{content:'';position:absolute;inset:0;border:2px solid #19865e;border-radius:50%;animation:pulse 2.7s infinite;pointer-events:none}
+@keyframes pulse{0%{opacity:.8;transform:scale(.95)}65%,100%{opacity:0;transform:scale(1.55)}}
+.photo{transition:transform .28s ease-out,box-shadow .3s}.photo.tilt{transform:perspective(750px) rotateX(var(--rx)) rotateY(var(--ry));box-shadow:0 12px 24px #4c1a1729}
+main .waiting{animation:none;opacity:0;translate:0 22px}main .waiting:focus-within{opacity:1;translate:none}main .revealed{animation:arrive .68s var(--lag,0s) ease-out both}
+@keyframes arrive{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@media(max-width:700px){.hero>img.amber{height:83vw}.hero>img{translate:none}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}}
+html.still{scroll-behavior:auto}.still *,.still *:before,.still *:after{animation:none!important;transition:none!important}.still .still #halo{display:none}.still .waiting{opacity:1;translate:none}.still .photo,.still #art{transform:none!important}.still .hero>img{translate:none}.still::view-transition-group(*){animation-duration:0s}
+@media(prefers-reduced-motion:reduce){#halo,.chat:before{display:none}}
